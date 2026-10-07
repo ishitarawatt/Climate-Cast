@@ -1,31 +1,52 @@
-# 🌦️ ClimateCast – Weather Forecast Web App
+# 🌦️ ClimateCast — Weather Forecast Web App
 
-ClimateCast is a modern, user-friendly weather forecasting web application that provides real-time weather updates and a 5-day forecast for any city. It uses the OpenWeatherMap API and a clean, responsive UI built with pure HTML, CSS, and JavaScript.
+> Real-time weather and a 5-day forecast for any city, or for wherever you are right now.
 
----
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-## 🚀 Features
+## Overview
 
-- 🔍 Search weather by city name  
-- 📍 Get weather using current location (GPS)  
-- 🌡️ Displays temperature in Celsius  
-- 💧 Humidity, pressure, wind speed & gust  
-- 📅 5-day weather forecast  
-- 🎨 Clean, animated, and responsive UI  
-- ⚡ Fast & lightweight (Vanilla JavaScript)
+ClimateCast is a lightweight, responsive weather app built with vanilla JavaScript. It uses the **OpenWeatherMap API** for forecast data and the browser's **Geolocation API** for one-tap local weather.
 
----
+## Features
 
-## 🛠️ Tech Stack
+- 🔎 Search weather by city name
+- 📍 Use your current location (GPS)
+- 🌡️ Temperature in Celsius
+- 💧 Humidity, pressure, wind speed and wind gust
+- 📅 5-day forecast
+- ✨ Animated, responsive interface
+- ⚡ No frameworks, fast to load
 
-- **HTML5** – Page structure  
-- **CSS3** – Styling & animations  
-- **JavaScript (Vanilla JS)** – Logic & API integration  
-- **OpenWeatherMap API** – Weather data  
-- **Geolocation API** – User location access  
+## Tech stack
 
----
-<img width="2551" height="1233" alt="Screenshot 2025-12-29 013801" src="https://github.com/user-attachments/assets/17b270e0-7aca-4e3a-ac0e-e75cc4614cc6" />
-<img width="2541" height="1244" alt="Screenshot 2025-12-29 013745" src="https://github.com/user-attachments/assets/fe73ee91-fd15-4edd-84d5-e472de503fd8" />
-<img width="2553" height="1242" alt="Screenshot 2025-12-29 013821" src="https://github.com/user-attachments/assets/6b5ebeb8-e3dd-41c9-9805-de9cebaecc9d" />
+HTML5 · CSS3 · Vanilla JavaScript · OpenWeatherMap API · Geolocation API
 
+## Run locally
+
+1. Clone the repo
+   ```bash
+   git clone https://github.com/ishitarawatt/Climate-Cast.git
+   cd Climate-Cast
+   ```
+2. Get a free API key from [OpenWeatherMap](https://openweathermap.org/api).
+3. Add the key where the API key is set in `script.js`.
+4. Open `index.html` in your browser.
+
+## Project structure
+
+```
+Climate-Cast/
+├── index.html
+├── style.css
+├── script.js
+├── cc logo.svg
+└── LICENSE
+```
+
+## License
+
+MIT, see [LICENSE](LICENSE).
