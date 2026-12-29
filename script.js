@@ -4,7 +4,12 @@ const locationButton = document.querySelector(".location-btn");
 const currentWeatherDiv = document.querySelector(".current-weather");
 const weatherCardsDiv = document.querySelector(".f-values");
 
-const API_KEY = "c3fd88b620ffab566e3163526a454287";
+const API_KEY = typeof OPENWEATHER_API_KEY === "string" ? OPENWEATHER_API_KEY.trim() : ""; // from config.js
+
+const hasApiKey = () => {
+    if (!API_KEY) alert("Add your OpenWeatherMap key in config.js first. The README explains how.");
+    return Boolean(API_KEY);
+};
 
 const createWeatherCard = (cityName, weatherItem, index) => {
     if (index === 0) {
@@ -59,7 +64,7 @@ const createWeatherCard = (cityName, weatherItem, index) => {
 }
 
 const getWeatherDetails = (cityName, lat, lon) => {
-    const WEATHER_API_URL = `http://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}`;
+    const WEATHER_API_URL = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}`;
 
     fetch(WEATHER_API_URL)
         .then(res => res.json())
@@ -96,7 +101,8 @@ const getWeatherDetails = (cityName, lat, lon) => {
 const getCityCoordinates = () => {
         const cityName = cityInput.value.trim();
         if(!cityName) return;
-        const GEOCODING_API_URL = `http://api.openweathermap.org/geo/1.0/direct?q=${cityName}&limit=1&appid=${API_KEY}`;
+        if(!hasApiKey()) return;
+        const GEOCODING_API_URL = `https://api.openweathermap.org/geo/1.0/direct?q=${cityName}&limit=1&appid=${API_KEY}`;
 
         fetch(GEOCODING_API_URL).then(res => res.json()).then(data => {
             if(!data.length) return alert(`No coordinates found for ${cityName}`);
@@ -108,10 +114,11 @@ const getCityCoordinates = () => {
 }
 
     const getUserCoordinates = () => {
+        if(!hasApiKey()) return;
         navigator.geolocation.getCurrentPosition(
                 position => {
                     const {latitude, longitude} = position.coords;
-                    const REVERSE_GEOCODING_URL = `http://api.openweathermap.org/geo/1.0/reverse?lat=${latitude}&lon=${longitude}&limit=1&appid=${API_KEY}`;
+                    const REVERSE_GEOCODING_URL = `https://api.openweathermap.org/geo/1.0/reverse?lat=${latitude}&lon=${longitude}&limit=1&appid=${API_KEY}`;
                     fetch(REVERSE_GEOCODING_URL).then(res => res.json()).then(data => {
                         const { name } = data[0];
                         getWeatherDetails(name, latitude, longitude);

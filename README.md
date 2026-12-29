@@ -33,8 +33,10 @@ HTML5 · CSS3 · Vanilla JavaScript · OpenWeatherMap API · Geolocation API
    cd Climate-Cast
    ```
 2. Get a free API key from [OpenWeatherMap](https://openweathermap.org/api).
-3. Add the key where the API key is set in `script.js`.
+3. Copy `config.example.js` to `config.js` and paste your key there. Git ignores `config.js`, so the key is never committed.
 4. Open `index.html` in your browser.
+
+> The key is used in the browser, so anyone who opens a hosted copy can read it. To host this app, call the API from a small server and keep the key there.
 
 ## Project structure
 
@@ -43,6 +45,7 @@ Climate-Cast/
 ├── index.html
 ├── style.css
 ├── script.js
+├── config.example.js
 ├── cc logo.svg
 └── LICENSE
 ```
